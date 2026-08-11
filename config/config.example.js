@@ -1,5 +1,5 @@
 // ============================================================================
-// PassUp.LK — Runtime configuration
+// GreenLamp.LK — Runtime configuration
 // ============================================================================
 // Copy this file to `config/config.js` (which is gitignored) and fill in
 // your Supabase project's URL and PUBLIC anon key.
@@ -17,7 +17,7 @@ export const APP_CONFIG = {
   SUPABASE_ANON_KEY: 'YOUR-SUPABASE-ANON-PUBLIC-KEY',
 
   // Site-wide constants that don't need to live in the database
-  SITE_NAME: 'PassUp.LK',
-  SITE_TAGLINE: 'Anyone Can Pass',
+  SITE_NAME: 'GreenLamp.LK',
+  SITE_TAGLINE: 'Lighting the Path to Success',
   SUPPORT_WHATSAPP_LINK: 'https://wa.me/94700000000',
 };

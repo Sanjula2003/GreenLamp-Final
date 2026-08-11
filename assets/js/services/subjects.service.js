@@ -1,13 +1,13 @@
 import { supabase } from '../config/supabase.js';
 
 export async function listSubjects() {
-  const { data, error } = await supabase.from('subjects').select('*').order('level').order('display_order').order('name');
+  const { data, error } = await supabase.from('subjects').select('*').order('year').order('display_order').order('name');
   if (error) throw error;
   return data;
 }
 
-export async function listSubjectsByLevel(level) {
-  const { data, error } = await supabase.from('subjects').select('*').eq('level', level).order('display_order').order('name');
+export async function listSubjectsByYear(year) {
+  const { data, error } = await supabase.from('subjects').select('*').eq('year', year).order('display_order').order('name');
   if (error) throw error;
   return data;
 }
@@ -16,6 +16,12 @@ export async function getSubjectBySlug(slug) {
   const { data, error } = await supabase.from('subjects').select('*').eq('slug', slug).single();
   if (error) throw error;
   return data;
+}
+
+// Distinct years actually present, for building filter UIs — derived
+// client-side from listSubjects() results rather than a separate query.
+export function distinctYears(subjects) {
+  return Array.from(new Set(subjects.map((s) => s.year))).sort((a, b) => a - b);
 }
 
 // --- Teacher-only writes (blocked by RLS for non-teachers) -----------------

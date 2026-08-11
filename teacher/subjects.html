@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Subjects — PassUp.LK Teacher</title>
+  <title>Subjects — GreenLamp.LK Teacher</title>
   <link rel="stylesheet" href="/assets/css/base.css">
   <link rel="stylesheet" href="/assets/css/components.css">
   <link rel="stylesheet" href="/assets/css/layout.css">
@@ -30,14 +30,14 @@
     <div class="page-head">
       <div>
         <h1>Subjects</h1>
-        <p style="color:var(--text-secondary);font-size:0.9rem;margin-top:4px">Add any O/L or A/L subject — Maths, Science, ICT, SFT, and so on.</p>
+        <p style="color:var(--text-secondary);font-size:0.9rem;margin-top:4px">Organized by academic year.</p>
       </div>
       <button class="btn btn-primary" id="newSubjectBtn">+ Add Subject</button>
     </div>
-    <div id="levelSections"><div class="skeleton" style="height:200px"></div></div>
+    <div id="yearSections"><div class="skeleton" style="height:200px"></div></div>
   `;
 
-    const levelSections = document.getElementById('levelSections');
+    const yearSections = document.getElementById('yearSections');
 
     function subjectCard(s) {
       return `
@@ -59,32 +59,32 @@
       try {
         subjects = await listSubjects();
       } catch {
-        return renderErrorState(levelSections, 'Could not load subjects.');
+        return renderErrorState(yearSections, 'Could not load subjects.');
       }
 
       if (!subjects.length) {
-        return renderEmptyState(levelSections, { icon: '📖', title: 'No subjects yet', message: 'Add your first subject to get started.' });
+        return renderEmptyState(yearSections, { icon: '📖', title: 'No subjects yet', message: 'Add your first subject to get started.' });
       }
 
-      const ol = subjects.filter((s) => s.level === 'O/L');
-      const al = subjects.filter((s) => s.level === 'A/L');
+      const years = new Map();
+      for (const s of subjects) {
+        if (!years.has(s.year)) years.set(s.year, []);
+        years.get(s.year).push(s);
+      }
+      const sortedYears = Array.from(years.keys()).sort((a, b) => a - b);
 
-      levelSections.innerHTML = `
-      <h3 style="margin-bottom:16px">O/L Subjects</h3>
+      yearSections.innerHTML = sortedYears.map((y) => `
+      <h3 style="margin-bottom:16px">Year ${y}</h3>
       <div class="grid grid-3" style="margin-bottom:40px">
-        ${ol.length ? ol.map(subjectCard).join('') : '<p style="color:var(--text-secondary);font-size:0.9rem">No O/L subjects yet.</p>'}
+        ${years.get(y).map(subjectCard).join('')}
       </div>
-      <h3 style="margin-bottom:16px">A/L Subjects</h3>
-      <div class="grid grid-3">
-        ${al.length ? al.map(subjectCard).join('') : '<p style="color:var(--text-secondary);font-size:0.9rem">No A/L subjects yet.</p>'}
-      </div>
-    `;
+    `).join('');
 
-      levelSections.querySelectorAll('[data-action="edit"]').forEach((btn) => {
+      yearSections.querySelectorAll('[data-action="edit"]').forEach((btn) => {
         const subject = subjects.find((s) => s.id === btn.dataset.id);
         btn.addEventListener('click', () => openSubjectModal(subject));
       });
-      levelSections.querySelectorAll('[data-action="delete"]').forEach((btn) => {
+      yearSections.querySelectorAll('[data-action="delete"]').forEach((btn) => {
         btn.addEventListener('click', () => handleDelete(btn.dataset.id));
       });
     }
@@ -118,13 +118,12 @@
       <div class="modal">
         <h3>${isEdit ? 'Edit Subject' : 'Add Subject'}</h3>
         <form id="subjectForm" style="margin-top:16px">
-          <div class="field"><label>Level</label>
-            <select class="input" id="level">
-              <option value="O/L" ${subject?.level === 'O/L' ? 'selected' : ''}>O/L</option>
-              <option value="A/L" ${subject?.level === 'A/L' ? 'selected' : ''}>A/L</option>
+          <div class="field"><label>Year</label>
+            <select class="input" id="year">
+              ${[1, 2, 3, 4].map((y) => `<option value="${y}" ${subject?.year === y ? 'selected' : ''}>Year ${y}</option>`).join('')}
             </select>
           </div>
-          <div class="field"><label>Subject Name</label><input class="input" id="name" placeholder="e.g. Mathematics" value="${subject ? escapeHTML(subject.name) : ''}" required></div>
+          <div class="field"><label>Subject Name</label><input class="input" id="name" placeholder="e.g. Data Structures" value="${subject ? escapeHTML(subject.name) : ''}" required></div>
           <div class="field"><label>URL Slug</label><input class="input" id="slug" placeholder="auto-generated from name" value="${subject ? escapeHTML(subject.slug) : ''}">
             <span class="field-hint">Used in course catalog links. Leave blank to auto-generate.</span>
           </div>
@@ -145,15 +144,15 @@
         clearFieldError(nameInput);
         if (!isNonEmpty(nameInput.value)) { applyFieldError(nameInput, 'Required.'); return; }
 
-        const level = backdrop.querySelector('#level').value;
+        const year = Number(backdrop.querySelector('#year').value);
         const name = nameInput.value.trim();
         const rawSlug = backdrop.querySelector('#slug').value.trim();
-        const slug = rawSlug ? slugify(rawSlug) : slugify(`${level}-${name}`);
+        const slug = rawSlug ? slugify(rawSlug) : slugify(`y${year}-${name}`);
         const description = backdrop.querySelector('#description').value.trim();
 
         try {
-          if (isEdit) await updateSubject(subject.id, { level, name, slug, description });
-          else await createSubject({ level, name, slug, description });
+          if (isEdit) await updateSubject(subject.id, { year, name, slug, description });
+          else await createSubject({ year, name, slug, description });
           toastSuccess(isEdit ? 'Subject updated.' : 'Subject added.');
           backdrop.remove();
           load();

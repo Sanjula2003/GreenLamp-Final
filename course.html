@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Course — PassUp.LK</title>
+  <title>Course — GreenLamp.LK</title>
   <link rel="stylesheet" href="/assets/css/base.css">
   <link rel="stylesheet" href="/assets/css/components.css">
   <link rel="stylesheet" href="/assets/css/layout.css">
@@ -69,7 +69,10 @@
       root.innerHTML = `
       <div style="display:grid;gap:32px;grid-template-columns:1fr;" class="course-detail-grid">
         <div>
-          <span class="badge badge-neutral">${escapeHTML(course.subjects?.name ?? '')}</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            ${course.subjects?.year ? `<span class="badge badge-neutral">Year ${course.subjects.year}</span>` : ''}
+            <span class="badge badge-info">${escapeHTML(course.subjects?.name ?? '')}</span>
+          </div>
           <h1 style="margin-top:12px">${escapeHTML(course.title)}</h1>
           <p style="margin-top:12px;font-size:1.05rem">${escapeHTML(course.description ?? '')}</p>
           <div style="display:flex;gap:20px;margin-top:20px;flex-wrap:wrap">

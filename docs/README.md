@@ -1,10 +1,11 @@
-# PassUp.LK — Learning Management System
+# GreenLamp.LK — Learning Management System
 
-**Anyone Can Pass.**
+**Lighting the Path to Success.**
 
-A premium, mobile-first Learning Management System built to raise Sri Lankan
-GCE O/L and A/L pass rates — Maths, Science, ICT, and any other subject the
-teacher adds — backed by a 100% cashback guarantee.
+A premium, mobile-first Learning Management System built for NSBM
+university students — Programming, Statistics, Maths, DBMS, and any other
+subject the teacher adds — organized by academic year, with structured
+lessons and real mentor support.
 
 ## Stack
 
@@ -51,10 +52,10 @@ There are exactly two roles:
 4. [`DATABASE.md`](./DATABASE.md) — schema reference
 5. [`SECURITY.md`](./SECURITY.md) — security model and RLS reasoning
 
-## The Guarantee
+## The Value Proposition
 
-> "If anyone fails even after following our program, we'll return 100%
-> cashback."
+> "A structured curriculum built around your academic year,
+> with instructors who answer your questions and track your progress."
 
 This is a business promise, not a software feature — but the platform
 supports it by giving the teacher full visibility into every student's

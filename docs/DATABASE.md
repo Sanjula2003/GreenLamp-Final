@@ -1,4 +1,4 @@
-# PassUp.LK — Database Schema
+# GreenLamp.LK — Database Schema
 
 This document describes the Supabase/PostgreSQL schema in `/sql`. Run the files
 in `sql/migrations/` in numeric order (or import `sql/schema_full.sql` in one
@@ -7,7 +7,7 @@ shot), then run `sql/seed.sql`.
 ## Entity hierarchy
 
 ```
-subjects (level: O/L or A/L, name: Maths/Science/ICT/... — open catalog)
+subjects (year 1-4 — open catalog)
   └── courses
         └── topics
               └── lessons
@@ -18,14 +18,14 @@ subjects (level: O/L or A/L, name: Maths/Science/ICT/... — open catalog)
 | Table              | Purpose                                                                 |
 |---------------------|--------------------------------------------------------------------------|
 | `profiles`          | One row per user (1:1 with `auth.users`). `role` is `teacher` or `student`. Exactly one `teacher` row is allowed, enforced by trigger. |
-| `subjects`          | Open catalog. Each row has a `level` (`O/L` or `A/L`) and a `name` (e.g. `Maths`, `ICT`). Unique per `(level, name)` — the same subject name can exist at both levels. Managed from Teacher → Subjects; no code change needed to add one. |
+| `subjects`          | Open catalog. Each row has a `year` (1-4). Managed from Teacher → Subjects; no code change needed to add one. |
 | `courses`           | Belongs to a subject. `is_published` controls public visibility.        |
 | `topics`            | Belongs to a course. Groups lessons.                                    |
 | `lessons`           | Belongs to a topic. Stores the YouTube video id (not full URL) and a PDF link. |
 | `enrollments`       | A student's request to join a course. Starts `pending`, teacher moves it to `approved`/`rejected`/`suspended` after manually verifying a WhatsApp payment slip. |
 | `payments`          | Verification ledger tied to an enrollment (amount, method, who verified it, when). |
 | `lesson_progress`   | Per-student, per-lesson completion tracking — powers course progress % and the "completed" indicator. |
-| `settings`          | Key/value store for site-wide config the teacher can edit: WhatsApp number, bank details, cashback policy text. |
+| `settings`          | Key/value store for site-wide config the teacher can edit: WhatsApp number, bank details, value proposition text. |
 
 ## Enforced rules (at the database level, not just the frontend)
 
@@ -63,7 +63,7 @@ student. After the real teacher signs up once through the normal signup
 flow, run:
 
 ```sql
-update public.profiles set role = 'teacher' where email = 'teacher@passup.lk';
+update public.profiles set role = 'teacher' where email = 'teacher@greenlamp.lk';
 ```
 
 The single-teacher trigger will reject this if a teacher already exists, so

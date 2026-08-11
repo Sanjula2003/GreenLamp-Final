@@ -1,7 +1,23 @@
 # Changelog
 
-All notable changes to PassUp.LK are documented here.
+All notable changes to GreenLamp.LK are documented here.
 This project follows [Keep a Changelog](https://keepachangelog.com/) style.
+
+## [2.0.0] — Pivot from PassUp.LK to GreenLamp.LK
+
+### Changed
+- Rebranded from PassUp.LK (GCE O/L & A/L exam prep) to GreenLamp.LK, a
+  learning platform for NSBM university students.
+- Replaced the O/L/A/L exam-level subject model with an open catalog
+  organized by academic year (1st through 4th year) only.
+- Replaced the 100% cashback guarantee value proposition with a
+  structured-curriculum / mentor-support framing throughout the landing
+  page, about page, FAQ, terms, and teacher settings (the editable text
+  moved from the `cashback_policy` setting key to `value_proposition`).
+- Public course catalog and student course browser now filter by academic
+  year instead of exam level.
+- Teacher → Subjects rebuilt for the new year field, subjects grouped by
+  year instead of level.
 
 ## [1.0.0] — Initial Release
 

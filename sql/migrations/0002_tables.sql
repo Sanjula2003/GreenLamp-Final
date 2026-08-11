@@ -26,12 +26,15 @@ comment on table public.profiles is 'One row per user. Exactly one row may have 
 
 -- ----------------------------------------------------------------------------
 -- subjects
--- Fixed catalog: only O/L ICT and A/L ICT ever exist.
+-- Open catalog, organized by academic year only (1st through 4th year).
+-- Managed entirely from Teacher → Subjects — add, edit, or remove any
+-- subject at any time.
 -- ----------------------------------------------------------------------------
 create table if not exists public.subjects (
   id             uuid primary key default gen_random_uuid(),
-  name           text not null unique check (name in ('O/L ICT', 'A/L ICT')),
+  name           text not null,
   slug           text not null unique,
+  year           int not null check (year between 1 and 4),
   description    text,
   icon_url       text,
   display_order  int not null default 0,

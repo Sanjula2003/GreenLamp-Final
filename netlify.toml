@@ -1,11 +1,11 @@
 # ============================================================================
-# PassUp.LK — Netlify configuration
+# GreenLamp.LK — Netlify configuration
 # ============================================================================
 [build]
   publish = "."
   command = """
     mkdir -p config &&
-    printf 'export const APP_CONFIG = {\\n  SUPABASE_URL: "%s",\\n  SUPABASE_ANON_KEY: "%s",\\n  SITE_NAME: "PassUp.LK",\\n  SITE_TAGLINE: "Anyone Can Pass",\\n  SUPPORT_WHATSAPP_LINK: "%s",\\n};\\n' \
+    printf 'export const APP_CONFIG = {\\n  SUPABASE_URL: "%s",\\n  SUPABASE_ANON_KEY: "%s",\\n  SITE_NAME: "GreenLamp.LK",\\n  SITE_TAGLINE: "Lighting the Path to Success",\\n  SUPPORT_WHATSAPP_LINK: "%s",\\n};\\n' \
       "$SUPABASE_URL" "$SUPABASE_ANON_KEY" "$SUPPORT_WHATSAPP_LINK" > config/config.js
   """
 

@@ -8,6 +8,7 @@ create index if not exists idx_profiles_status on public.profiles(status);
 
 -- subjects
 create index if not exists idx_subjects_slug on public.subjects(slug);
+create index if not exists idx_subjects_year on public.subjects(year);
 
 -- courses
 create index if not exists idx_courses_subject_id on public.courses(subject_id);

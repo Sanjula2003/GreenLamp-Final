@@ -20,24 +20,24 @@ In the Supabase Dashboard, open **SQL Editor** and run the files in
 0003_indexes.sql
 0004_functions_and_triggers.sql
 0005_rls_policies.sql
-0006_subject_catalog_rework.sql
-0007_public_curriculum_preview.sql
+0006_public_curriculum_preview.sql
+0007_simplify_subjects_to_year_only.sql
 ```
 
 Or paste the entire contents of `/sql/schema_full.sql` in one go — it's the
 same files concatenated in order. Every migration is written defensively
 (`IF EXISTS`/`IF NOT EXISTS`/`CREATE OR REPLACE`), so re-running the whole
-file is safe even if some of it already ran in an earlier session.
+file is safe if you need to.
 
 ## 3. Configure Auth
 
 1. **Authentication → Providers** — Email should be enabled by default.
 2. **Authentication → Email Templates** — customize the "Confirm signup" and
-   "Reset password" templates if you'd like PassUp.LK branding (optional).
+   "Reset password" templates if you'd like GreenLamp.LK branding (optional).
 3. **Authentication → URL Configuration** — set:
-   - **Site URL**: your production URL (e.g. `https://passup.lk`)
+   - **Site URL**: your production URL (e.g. `https://greenlamp.lk`)
    - **Redirect URLs**: add both your local dev URL
-     (`http://localhost:5500/*`) and production URL (`https://passup.lk/*`)
+     (`http://localhost:5500/*`) and production URL (`https://greenlamp.lk/*`)
      so the email verification and password reset links work in both
      environments.
 4. Confirm **"Confirm email"** is turned ON under Authentication → Settings
@@ -46,10 +46,11 @@ file is safe even if some of it already ran in an earlier session.
 ## 4. Seed a starter subject catalog
 
 Still in the SQL Editor, run `/sql/seed.sql`. This inserts:
-- Two starter subjects: O/L ICT and A/L ICT — just a starting point. Add,
-  edit, or remove subjects anytime from Teacher → Subjects; nothing about
-  the catalog is fixed.
-- Default site settings (WhatsApp number, bank details, cashback policy
+- A few starter subjects (Programming Fundamentals and Mathematics I for
+  Year 1; Data Structures and DBMS for Year 2) — just a starting point.
+  Add, edit, or remove subjects anytime from Teacher → Subjects; nothing
+  about the catalog is fixed.
+- Default site settings (WhatsApp number, bank details, value proposition
   text) — placeholder values you should edit afterward from the Teacher
   Settings page, or directly in the `settings` table.
 
@@ -62,7 +63,7 @@ to `role = 'student'`. To designate the one teacher account:
 2. Verify the email (click the link Supabase sends).
 3. Back in the SQL Editor, run:
    ```sql
-   update public.profiles set role = 'teacher' where email = 'teacher@passup.lk';
+   update public.profiles set role = 'teacher' where email = 'teacher@greenlamp.lk';
    ```
 4. Log in — you'll land on `/teacher/dashboard.html`.
 

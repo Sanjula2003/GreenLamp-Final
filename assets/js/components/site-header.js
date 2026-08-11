@@ -25,8 +25,8 @@ export async function renderSiteHeader(mountEl, activeHref = '') {
     <header class="site-header">
       <div class="container site-header__row">
         <a href="/index.html" class="brand">
-          <span class="brand__mark">P</span>
-          <span class="logo_text">Passup<span class="logo_text" style="color:var(--color-primary-dark)">.LK</span></span>
+          <span class="brand__mark">G</span>
+          <span class="logo_text">GreenLamp<span class="logo_text" style="color:var(--color-primary-dark)">.LK</span></span>
         </a>
         <nav class="nav-links" aria-label="Primary">
           ${NAV_ITEMS.map((i) => linkHTML(i.href, i.label)).join('')}

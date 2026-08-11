@@ -49,8 +49,8 @@ export function renderAppShell({ role, profile, activeHref, pageTitle }) {
     <div class="app-shell">
       <aside class="app-sidebar" id="appSidebar">
         <a href="${dashboardHref}" class="brand">
-          <span class="brand__mark">P</span>
-          <span>PassUp<span style="color:var(--color-primary)">.LK</span></span>
+          <span class="brand__mark">G</span>
+          <span>GreenLamp<span style="color:var(--color-primary)">.LK</span></span>
         </a>
         <nav class="sidebar-nav" aria-label="${role === 'teacher' ? 'Teacher' : 'Student'} navigation">
           ${navItems.map(navLink).join('')}

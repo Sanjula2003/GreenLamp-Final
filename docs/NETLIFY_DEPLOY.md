@@ -5,9 +5,9 @@
 ```bash
 git init
 git add .
-git commit -m "Initial PassUp.LK LMS"
+git commit -m "Initial GreenLamp.LK LMS"
 git branch -M main
-git remote add origin https://github.com/<your-org>/passup-lk.git
+git remote add origin https://github.com/<your-org>/greenlamp-lk.git
 git push -u origin main
 ```
 
@@ -43,9 +43,9 @@ during the build, so you never commit real credentials to Git.
 Trigger a deploy (push to `main`, or **Trigger deploy** in the Netlify UI).
 Netlify will run the build command and publish the site.
 
-## 5. Connect your custom domain (passup.lk)
+## 5. Connect your custom domain (greenlamp.lk)
 
-1. **Domain management → Add a domain** → enter `passup.lk`.
+1. **Domain management → Add a domain** → enter `greenlamp.lk`.
 2. At your domain registrar, either:
    - Point nameservers to Netlify DNS (recommended, simplest), or
    - Add the A/ALIAS and CNAME records Netlify shows you if keeping your
@@ -58,15 +58,15 @@ Netlify will run the build command and publish the site.
 ## 6. Update Supabase redirect URLs
 
 Back in Supabase → **Authentication → URL Configuration**, add
-`https://passup.lk/*` to the allowed redirect URLs (see
+`https://greenlamp.lk/*` to the allowed redirect URLs (see
 `SUPABASE_SETUP.md` step 3) — otherwise email verification and password
 reset links will fail in production.
 
 ## 7. Verify production
 
-- [ ] Visit `https://passup.lk` — loads over HTTPS with a valid certificate
+- [ ] Visit `https://greenlamp.lk` — loads over HTTPS with a valid certificate
 - [ ] Sign up with a real email — verification email arrives and its link
-      redirects back to `https://passup.lk/login.html?verified=1`
+      redirects back to `https://greenlamp.lk/login.html?verified=1`
 - [ ] Log in as the teacher — lands on `/teacher/dashboard.html`
 - [ ] Log in as a student — lands on `/student/dashboard.html`
 - [ ] Security headers present — check via
